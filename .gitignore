@@ -1,0 +1,4 @@
+.DS_Store
+*.bak
+_src/_archive*
+.claude/

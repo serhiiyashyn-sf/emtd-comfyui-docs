@@ -1,0 +1,45 @@
+  <div class="subnav">
+    <span class="sn-label">Character Views</span>
+    <a class="sn-tab" href="character-views.html">Overview</a>
+    <a class="sn-tab" href="character-front-view.html">Front View</a>
+    <a class="sn-tab on" href="character-multiple-angles.html">Multiple Angles</a>
+  </div>
+
+  <section id="overview" style="padding-top:22px;">
+    <h1>Multiple <span class="b">Angles.</span></h1>
+    <p class="lead">One character redrawn from multiple isometric angles — a 2×2 grid split into 8 directions, or a 6-view T-pose turnaround.</p>
+    <p style="font-size:13px;color:var(--ink-soft);margin-top:8px;">Setup once — <a href="runpod.html" style="color:var(--lime)">RunPod</a> · <a href="comfyui.html" style="color:var(--lime)">ComfyUI &amp; API key</a></p>
+    <div class="facts">
+      <div class="fact"><div class="k">▸ You start with</div><div class="v">One character<small></small></div></div>
+      <div class="fact"><div class="k">▸ You end with</div><div class="v">8 directions<small>or 6-view sheet</small></div></div>
+      <div class="fact"><div class="k">▸ Runs on</div><div class="v">Cloud API<small>Gemini + OpenAI</small></div></div>
+      <div class="fact"><div class="k">▸ Engine</div><div class="v">Nano Banana 2<small>+ GPT-Image</small></div></div>
+    </div>
+    <figure class="shot" style="margin-top:18px"><img src="assets/character-views/example-multi-angle.png" alt="Example output"/><figcaption><span class="cap">Example output.</span></figcaption></figure>
+  </section>
+
+  <section id="how">
+    <h2 style="margin-top:14px;">How it works</h2>
+    <p>Two workflows. <b>Multiple Angles</b> uses Google <b>Nano Banana 2</b> to draw a 2×2 isometric grid, then splits/mirrors it into 8 directions. <b>4-Angles T-pose</b> uses <b>Gemini 3 Pro Image</b> for a 6-view turnaround sheet and <b>OpenAI GPT-Image</b> to split it. Cloud APIs — no local models.</p>
+    <figure class="shot" style="margin-top:18px"><img src="assets/character-views/tpose-comfy.png" alt="ComfyUI graph"/><figcaption><span class="cap">4-Angles T-pose: Load → prompt → Gemini sheet → GPT-Image split.</span></figcaption></figure>
+    <p style="font-size:13px;color:var(--ink-soft);margin-top:14px">Multiple Angles graph screenshot pending.</p>
+  </section>
+  <section id="settings">
+    <h2 style="margin-top:14px;">Settings</h2>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th style="width:30%">Setting · node</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td class="key">Input image<br/><span style="font-family:var(--font-mono);font-size:0.82em;color:var(--lime)">LoadAndResizeImage</span></td><td>The character to turn into angles.</td></tr>
+        <tr><td class="key">Angle / turnaround prompt<br/><span style="font-family:var(--font-mono);font-size:0.82em;color:var(--lime)">String node</span></td><td>Which views to draw. Edit to change the angles.</td></tr>
+        <tr><td class="key">Seed<br/><span style="font-family:var(--font-mono);font-size:0.82em;color:var(--lime)">Gemini node</span></td><td>Randomize for variations; fix to reproduce.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section id="help">
+    <h2 style="margin-top:14px;">Troubleshooting</h2>
+    <div class="faq">
+      <div class="qa"><div class="q"><span class="m">✕</span> A node errors</div><div class="a">Cloud-only — needs Google Gemini (and OpenAI for T-pose). Check keys + credits.</div></div>
+      <div class="qa"><div class="q"><span class="m">✕</span> T-pose results vanished</div><div class="a">The T-pose workflow has no Save node — save previews by hand.</div></div>
+      <div class="qa"><div class="q"><span class="m">✕</span> Angles look off</div><div class="a">Re-run with a new seed, or make the prompt more explicit.</div></div>
+    </div>
+  </section>

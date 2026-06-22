@@ -1,0 +1,48 @@
+  <div class="subnav">
+    <span class="sn-label">Buildings</span>
+    <a class="sn-tab" href="buildings.html">Overview</a>
+    <a class="sn-tab on" href="buildings-t2i.html">T2I · Generate</a>
+    <a class="sn-tab" href="buildings-i2i.html">I2I · Refine</a>
+  </div>
+
+  <section id="overview" style="padding-top:22px;">
+    <h1>Buildings <span class="b">T2I.</span></h1>
+    <p class="lead">Generate an EMTD-style building from a text prompt. Qwen-Image + the buildings-style LoRA, 8 fast steps.</p>
+    <p style="font-size:13px;color:var(--ink-soft);margin-top:8px;">Setup once — <a href="runpod.html" style="color:var(--lime)">RunPod</a> · <a href="comfyui.html" style="color:var(--lime)">ComfyUI &amp; API key</a></p>
+    <div class="facts">
+      <div class="fact"><div class="k">▸ You start with</div><div class="v">A text prompt<small>e.g. "medieval castle"</small></div></div>
+      <div class="fact"><div class="k">▸ You end with</div><div class="v">A styled building<small>1328², on white</small></div></div>
+      <div class="fact"><div class="k">▸ Runs on</div><div class="v">ComfyUI on RunPod<small>Local — no API</small></div></div>
+      <div class="fact"><div class="k">▸ Engine</div><div class="v">Qwen-Image<small>+ ggs-buildings-style</small></div></div>
+    </div>
+    <figure class="shot" style="margin-top:18px"><img src="assets/buildings/example-building.png" alt="Example output"/><figcaption><span class="cap">Example output.</span></figcaption></figure>
+  </section>
+
+  <section id="how">
+    <h2 style="margin-top:14px;">How it works</h2>
+    <p>Type the building (e.g. <i>medieval castle, hexagonal</i>) and <b>Qwen-Image</b> draws it in the EMTD style with the <code>ggs-buildings-style</code> LoRA (1.5) over 8 fast steps, then optionally upscales. Fully local — no API credits.</p>
+    <div style="margin-top:18px"><a class="dl-btn" href="assets/buildings/buildings-t2i.json" download="Buildings T2I GGS.json"> Download the workflow (.json)</a></div>
+    <figure class="shot" style="margin-top:18px"><img src="assets/buildings/buildings-t2i-comfy.png" alt="ComfyUI graph"/><figcaption><span class="cap">Load models → prompt → KSampler → preview / upscale.</span></figcaption></figure>
+  </section>
+  <section id="settings">
+    <h2 style="margin-top:14px;">Settings</h2>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th style="width:30%">Setting · node</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td class="key">Prompt<br/><span style="font-family:var(--font-mono);font-size:0.82em;color:var(--lime)">CLIP Text Encode</span></td><td>The building description. Main thing you change.</td></tr>
+        <tr><td class="key">Shift<br/><span style="font-family:var(--font-mono);font-size:0.82em;color:var(--lime)">ModelSamplingAuraFlow</span></td><td>Default 2. Raise if blurry/dark, lower for more detail.</td></tr>
+        <tr><td class="key">LoRA strength<br/><span style="font-family:var(--font-mono);font-size:0.82em;color:var(--lime)">Power Lora Loader</span></td><td>ggs-buildings-style at 1.5.</td></tr>
+        <tr><td class="key">Seed<br/><span style="font-family:var(--font-mono);font-size:0.82em;color:var(--lime)">KSampler</span></td><td>Randomize for a different building.</td></tr>
+        <tr><td class="key">Size<br/><span style="font-family:var(--font-mono);font-size:0.82em;color:var(--lime)">EmptySD3LatentImage</span></td><td>1328×1328.</td></tr>
+        <tr><td class="key">Upscale<br/><span style="font-family:var(--font-mono);font-size:0.82em;color:var(--lime)">Upscale group</span></td><td>Off by default — enable for a larger, saved result.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section id="help">
+    <h2 style="margin-top:14px;">Troubleshooting</h2>
+    <div class="faq">
+      <div class="qa"><div class="q"><span class="m">✕</span> Blurry or dark</div><div class="a">Raise the shift value.</div></div>
+      <div class="qa"><div class="q"><span class="m">✕</span> Off-style</div><div class="a">Check ggs-buildings-style is on at ~1.5.</div></div>
+      <div class="qa"><div class="q"><span class="m">✕</span> Want a different building</div><div class="a">Edit the prompt or randomize the seed.</div></div>
+    </div>
+  </section>

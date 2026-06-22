@@ -1,0 +1,48 @@
+  <div class="subnav">
+    <span class="sn-label">Buildings</span>
+    <a class="sn-tab" href="buildings.html">Overview</a>
+    <a class="sn-tab" href="buildings-t2i.html">T2I · Generate</a>
+    <a class="sn-tab on" href="buildings-i2i.html">I2I · Refine</a>
+  </div>
+
+  <section id="overview" style="padding-top:22px;">
+    <h1>Buildings <span class="b">I2I.</span></h1>
+    <p class="lead">Take a building image and edit it — swap a roof from a reference, fix details, restyle — keeping the rest intact.</p>
+    <p style="font-size:13px;color:var(--ink-soft);margin-top:8px;">Setup once — <a href="runpod.html" style="color:var(--lime)">RunPod</a> · <a href="comfyui.html" style="color:var(--lime)">ComfyUI &amp; API key</a></p>
+    <div class="facts">
+      <div class="fact"><div class="k">▸ You start with</div><div class="v">A building image<small>+ optional reference</small></div></div>
+      <div class="fact"><div class="k">▸ You end with</div><div class="v">An edited building<small></small></div></div>
+      <div class="fact"><div class="k">▸ Runs on</div><div class="v">ComfyUI + API<small>Credits</small></div></div>
+      <div class="fact"><div class="k">▸ Engine</div><div class="v">Qwen-Image-Edit<small>+ Nano Banana</small></div></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2 style="margin-top:14px;">How it works</h2>
+    <p>Give it a building plus an instruction (<i>change the hay roof to the wooden one from the reference, keep the rest</i>). <b>Qwen-Image-Edit 2509</b> applies it, <b>ControlNet inpainting</b> limits it to a masked region, and <b>Nano Banana Pro</b> (via WaveSpeedAI) handles reference swaps. Uses cloud API credits.</p>
+    <p style="font-size:13px;color:var(--ink-soft);margin-top:14px">ComfyUI screenshot pending.</p>
+  </section>
+  <div class="callout warn">
+    <div class="lbl">▸ Security</div>
+    <p>The shared workflow had API keys hard-coded — rotate them and set keys in ComfyUI’s API settings, not in the graph.</p>
+  </div>
+  <section id="settings">
+    <h2 style="margin-top:14px;">Settings</h2>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th style="width:30%">Setting · node</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td class="key">Building image<br/><span style="font-family:var(--font-mono);font-size:0.82em;color:var(--lime)">Load Image</span></td><td>The building to edit.</td></tr>
+        <tr><td class="key">Reference image<br/><span style="font-family:var(--font-mono);font-size:0.82em;color:var(--lime)">Load Image (2nd)</span></td><td>Optional — a building to copy a feature from.</td></tr>
+        <tr><td class="key">Edit instruction<br/><span style="font-family:var(--font-mono);font-size:0.82em;color:var(--lime)">Edit prompt</span></td><td>What to change; tell it to keep the rest.</td></tr>
+        <tr><td class="key">Mask / ControlNet<br/><span style="font-family:var(--font-mono);font-size:0.82em;color:var(--lime)">ControlNet Inpainting</span></td><td>Limits the edit to a region.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section id="help">
+    <h2 style="margin-top:14px;">Troubleshooting</h2>
+    <div class="faq">
+      <div class="qa"><div class="q"><span class="m">✕</span> Edit changed too much</div><div class="a">Use the mask and say “keep everything else the same.”</div></div>
+      <div class="qa"><div class="q"><span class="m">✕</span> Node errors on auth</div><div class="a">Missing key or out of credits — re-check.</div></div>
+      <div class="qa"><div class="q"><span class="m">✕</span> Style drifted</div><div class="a">Keep ggs-buildings-style on; tell the prompt to preserve the style.</div></div>
+    </div>
+  </section>

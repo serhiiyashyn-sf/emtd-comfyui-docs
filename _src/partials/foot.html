@@ -1,0 +1,21 @@
+    </div><!-- /page -->
+    <footer>
+      <span>EMTD · <span class="lime">World-Map Animation Docs</span></span>
+      <span>Guide for non-technical users</span>
+    </footer>
+  </main>
+
+<script>
+  // Before/after slider
+  document.querySelectorAll('.ba').forEach(ba => {
+    ba.style.setProperty('--pos','50%');
+    const set = x => { const r = ba.getBoundingClientRect(); let p = (x - r.left) / r.width * 100; p = Math.max(0, Math.min(100, p)); ba.style.setProperty('--pos', p + '%'); };
+    let drag = false;
+    ba.addEventListener('pointerdown', e => { drag = true; ba.setPointerCapture(e.pointerId); set(e.clientX); });
+    ba.addEventListener('pointermove', e => { if (drag) set(e.clientX); });
+    ba.addEventListener('pointerup', () => drag = false);
+    ba.addEventListener('pointercancel', () => drag = false);
+  });
+</script>
+</body>
+</html>

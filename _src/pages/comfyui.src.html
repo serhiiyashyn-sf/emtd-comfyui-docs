@@ -1,0 +1,69 @@
+  <!-- ── HERO ──────────────────────────────────────────── -->
+  <section id="overview" style="padding-top: 40px;">
+    <h1>ComfyUI &amp; <span class="b">your API key.</span></h1>
+    <p class="lead">
+      <b>ComfyUI</b> is the visual tool the pipelines run in — a canvas of connected <b>nodes</b>, where each node does one job. You don't build anything; you <b>open a ready-made workflow, load your image, and press Run</b>. This page covers opening it and the one-time <b>API key</b> the cloud AI nodes need.
+    </p>
+    <div class="callout">
+      <div class="lbl">▸ Before this</div>
+      <p>You need a <b>running RunPod</b> first. If you haven't deployed it yet, do the <a href="runpod.html" style="color:var(--lime)">RunPod setup</a>, then come back here.</p>
+    </div>
+  </section>
+
+  <!-- ── OPEN ──────────────────────────────────────────── -->
+  <section id="open">
+    <h2 style="margin-top:14px;">Opening ComfyUI</h2>
+    <p style="margin-top:14px;">On the running pod, open the <b>Connect</b> tab and click <b>ComfyUI</b> on <b>Port 8188</b> (wait for <b>Ready</b>). It opens in a new browser tab — that's your workspace.</p>
+
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><h4>Load a workflow</h4><p>Drag a workflow <code>.json</code> onto the canvas (or <b>Workflow → Open</b>). The whole node graph appears, already wired — models, LoRAs and our in-house nodes included.</p></div></div>
+      <div class="step"><div class="n">2</div><div><h4>Set your inputs</h4><p>Drop your image into the <b>Load Image</b> node and set the handful of values that matter for that pipeline (each pipeline page lists them). Everything else is pre-tuned.</p></div></div>
+      <div class="step"><div class="n">3</div><div><h4>Press Run / Generate</h4><p>ComfyUI runs the graph node by node; a progress outline shows where it is. When it finishes, your results are saved to the <b>output folder</b> on the pod.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ── API KEY ───────────────────────────────────────── -->
+  <section id="apikey">
+    <h2 style="margin-top:14px;">Your API key</h2>
+    <p style="margin-top:14px;">Some steps use <b>API nodes</b> (Nano Banana, Seedance) that run on <b>Comfy's cloud and cost credits</b>. To use them you need a <b>Comfy account + credits + API key</b> — set up <b>once</b>, reused across every pipeline and project.</p>
+
+    <div class="rp">
+      <div class="rp-step"><div class="rp-head"><div class="n">1</div><div>
+        <h4>Register &amp; add credits</h4>
+        <p>Create a Comfy account at <a href="https://platform.comfy.org/login" target="_blank" rel="noopener" style="color:var(--lime)">platform.comfy.org/login</a>, add a payment method, and top up some credits.</p>
+      </div></div></div>
+      <div class="rp-step"><div class="rp-head"><div class="n">2</div><div>
+        <h4>Hit the API-node sign-in prompt</h4>
+        <p>The first time you run a workflow with API nodes, ComfyUI shows <b>“Sign In Required to Use API Nodes.”</b> Click <b>Login</b>, then choose <b>Comfy API Key</b> at the bottom.</p>
+      </div></div>
+        <div class="shot-wrap"><img src="assets/character-multi-angle-walking/apikey-login.png" alt="ComfyUI login dialog with the Comfy API Key option" /></div>
+      </div>
+      <div class="rp-step"><div class="rp-head"><div class="n">3</div><div>
+        <h4>Paste your Comfy API key</h4>
+        <p>Paste the key from your account into <b>API Key</b> and hit <b>Save</b>. (Need a key? <a href="https://platform.comfy.org/login" target="_blank" rel="noopener" style="color:var(--lime)">get one here</a>.)</p>
+      </div></div>
+        <div class="shot-wrap"><img src="assets/character-multi-angle-walking/apikey-key.png" alt="ComfyUI API Key entry dialog" /></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="lbl">▸ Set it up once</div>
+      <p>Saved into ComfyUI, so you do this <b>once</b> — the same key powers the API nodes in <b>every</b> workflow. An API error mid-run usually means <b>out of credits</b> or a missing key.</p>
+    </div>
+  </section>
+
+  <!-- ── USING ─────────────────────────────────────────── -->
+  <section id="using">
+    <h2 style="margin-top:14px;">Good habits</h2>
+    <div class="faq">
+      <div class="qa"><div class="q">Where do outputs go?</div><div class="a">The <b>output folder</b> on the pod, under each workflow's set path. Pipelines auto-create a sub-folder named after your character.</div></div>
+      <div class="qa"><div class="q">A run stopped with an API error</div><div class="a">Almost always <b>out of credits</b> or a missing key. Top up at <a href="https://platform.comfy.org/login" target="_blank" rel="noopener" style="color:var(--lime)">platform.comfy.org</a> and re-run.</div></div>
+      <div class="qa"><div class="q">Don't like an AI result?</div><div class="a">Most steps are a dice roll. Set the <b>seed to randomize</b> and run again — no other changes needed.</div></div>
+      <div class="qa"><div class="q">Finished for the day?</div><div class="a"><b>Stop the RunPod</b> so it isn't billing. Your files stay on the GGS volume. See <a href="runpod.html#after" style="color:var(--lime)">RunPod</a>.</div></div>
+    </div>
+
+    <div class="callout peri">
+      <div class="lbl">▸ Ready</div>
+      <p>Setup done. Open a pipeline and follow it — start with <a href="character-multiple-angles-walking.html" style="color:var(--peri)">Character Walking</a>.</p>
+    </div>
+  </section>

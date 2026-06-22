@@ -1,0 +1,45 @@
+  <div class="subnav">
+    <span class="sn-label">Character Views</span>
+    <a class="sn-tab" href="character-views.html">Overview</a>
+    <a class="sn-tab on" href="character-front-view.html">Front View</a>
+    <a class="sn-tab" href="character-multiple-angles.html">Multiple Angles</a>
+  </div>
+
+  <section id="overview" style="padding-top:22px;">
+    <h1>Character Front <span class="b">View.</span></h1>
+    <p class="lead">Turn a character facing any direction into a clean, symmetrical front view on white — same colours and details. The first step before multi-angle.</p>
+    <p style="font-size:13px;color:var(--ink-soft);margin-top:8px;">Setup once — <a href="runpod.html" style="color:var(--lime)">RunPod</a> · <a href="comfyui.html" style="color:var(--lime)">ComfyUI &amp; API key</a></p>
+    <div class="facts">
+      <div class="fact"><div class="k">▸ You start with</div><div class="v">A character image<small>Any direction</small></div></div>
+      <div class="fact"><div class="k">▸ You end with</div><div class="v">A clean front view<small>On white, 2048²</small></div></div>
+      <div class="fact"><div class="k">▸ Runs on</div><div class="v">Cloud API<small>ByteDance Seedream</small></div></div>
+      <div class="fact"><div class="k">▸ Engine</div><div class="v">seedream-4-5-251128<small>Image edit</small></div></div>
+    </div>
+    <figure class="shot" style="margin-top:18px"><img src="assets/character-views/example-front-view.png" alt="Example output"/><figcaption><span class="cap">Example output.</span></figcaption></figure>
+  </section>
+
+  <section id="how">
+    <h2 style="margin-top:14px;">How it works</h2>
+    <p>Load a character; ByteDance <b>Seedream</b> (<code>seedream-4-5-251128</code>) redraws it head-on, symmetrical, on a white background. Cloud API — no local models.</p>
+    <figure class="shot" style="margin-top:18px"><img src="assets/character-views/front-view-comfy.png" alt="ComfyUI graph"/><figcaption><span class="cap">Load Image → prompt → Seedream → Save.</span></figcaption></figure>
+  </section>
+  <section id="settings">
+    <h2 style="margin-top:14px;">Settings</h2>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th style="width:30%">Setting · node</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td class="key">Image<br/><span style="font-family:var(--font-mono);font-size:0.82em;color:var(--lime)">LoadAndResizeImage</span></td><td>The character to convert — the input you change.</td></tr>
+        <tr><td class="key">Prompt<br/><span style="font-family:var(--font-mono);font-size:0.82em;color:var(--lime)">String Literal</span></td><td>Pre-written to force a symmetrical front pose. Leave as-is.</td></tr>
+        <tr><td class="key">Size<br/><span style="font-family:var(--font-mono);font-size:0.82em;color:var(--lime)">Seedream node</span></td><td>2048×2048. Change for a different aspect.</td></tr>
+        <tr><td class="key">Seed<br/><span style="font-family:var(--font-mono);font-size:0.82em;color:var(--lime)">Seedream node</span></td><td>Randomize for variations; fix to reproduce.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section id="help">
+    <h2 style="margin-top:14px;">Troubleshooting</h2>
+    <div class="faq">
+      <div class="qa"><div class="q"><span class="m">✕</span> Node errors / never returns</div><div class="a">Cloud service — check your API key and credits.</div></div>
+      <div class="qa"><div class="q"><span class="m">✕</span> Character looks cropped</div><div class="a">Output is square 2048²; change the size preset for another aspect.</div></div>
+      <div class="qa"><div class="q"><span class="m">✕</span> Not truly front-on</div><div class="a">Push the prompt on “symmetrical, straight-on” and re-run.</div></div>
+    </div>
+  </section>

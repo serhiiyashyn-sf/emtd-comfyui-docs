@@ -1,0 +1,79 @@
+  <!-- ── HERO ──────────────────────────────────────────── -->
+  <section id="overview" style="padding-top: 40px;">
+    <h1>Setting up <span class="b">RunPod.</span></h1>
+    <p class="lead">
+      The whole pipeline runs in <b>ComfyUI on a RunPod GPU pod</b> — not on your laptop. You <b>deploy it once</b>; after that you just start and stop the same pod. The models and workflows live on the <b>GGS network volume</b>, so they're always there.
+    </p>
+    <div class="callout">
+      <div class="lbl">▸ Do this once</div>
+      <p>Deploy the pod following the steps below, then jump to <a href="comfyui.html" style="color:var(--lime)">ComfyUI &amp; API key</a> to finish setup. After that, any pipeline just needs the pod started.</p>
+    </div>
+  </section>
+
+  <!-- ── DEPLOY ────────────────────────────────────────── -->
+  <section id="deploy">
+    <h2 style="margin-top:14px;">Deploy the pod</h2>
+
+    <div class="rp">
+      <div class="rp-step">
+        <div class="rp-head"><div class="n">1</div><div>
+          <h4>New GPU Pod → attach the GGS network volume</h4>
+          <p>Start a new GPU Pod and attach the <b>GGS</b> network volume — it holds all the models and workflows, and persists between sessions. Attaching it <b>locks the region to US-NE-1</b> (expected).</p>
+        </div></div>
+        <div class="shot-wrap"><img src="assets/character-multi-angle-walking/runpod-01-volume.png" alt="Attach GGS network volume" /></div>
+      </div>
+
+      <div class="rp-step">
+        <div class="rp-head"><div class="n">2</div><div>
+          <h4>Pick the GPU — RTX PRO 6000 (96 GB)</h4>
+          <p>Plenty of VRAM for the image and video steps, ~<b>$2/hr</b> on-demand. (Anything in that class works; this is the safe default.)</p>
+        </div></div>
+        <div class="shot-wrap"><img src="assets/character-multi-angle-walking/runpod-02-gpu.png" alt="Select RTX PRO 6000 GPU" /></div>
+      </div>
+
+      <div class="rp-step">
+        <div class="rp-head"><div class="n">3</div><div>
+          <h4>Set the template to ComfyUI</h4>
+          <p>Click <b>Change template</b> and choose <b>ComfyUI</b> (<code>runpod/comfyui:latest</code>). This is what gives you the ComfyUI you'll run the workflows in.</p>
+        </div></div>
+        <div class="shot-wrap"><img src="assets/character-multi-angle-walking/runpod-03-template.png" alt="Choose the ComfyUI pod template" /></div>
+      </div>
+
+      <div class="rp-step">
+        <div class="rp-head"><div class="n">4</div><div>
+          <h4>Name it, GPU count 1, On-Demand</h4>
+          <p>Give the pod a name, leave <b>GPU count at 1</b>, and keep <b>On-Demand</b> pricing. Leave SSH / Jupyter as-is.</p>
+        </div></div>
+        <div class="shot-wrap"><img src="assets/character-multi-angle-walking/runpod-04-configure.png" alt="Configure pod name, template and GPU count" /></div>
+      </div>
+
+      <div class="rp-step">
+        <div class="rp-head"><div class="n">5</div><div>
+          <h4>Deploy the pod</h4>
+          <p>Storage is already set by the attached <b>GGS network volume</b> — nothing to change here. Just hit <b>Deploy On-Demand</b>.</p>
+        </div></div>
+        <div class="shot-wrap"><img src="assets/character-multi-angle-walking/runpod-05-deploy.png" alt="Storage configuration and Deploy On-Demand" /></div>
+      </div>
+
+      <div class="rp-step">
+        <div class="rp-head"><div class="n">6</div><div>
+          <h4>Open ComfyUI on the running pod</h4>
+          <p>Once up, open the <b>Connect</b> tab and click <b>ComfyUI</b> on <b>Port 8188</b> (wait for <b>Ready</b>). It opens ComfyUI in a new tab. <i>(Port 8080 = FileBrowser, 8888 = JupyterLab.)</i> Next: <a href="comfyui.html" style="color:var(--lime)">ComfyUI &amp; API key →</a></p>
+        </div></div>
+        <div class="shot-wrap"><img src="assets/character-multi-angle-walking/runpod-06-connect.png" alt="The running pod's Connect tab with the ComfyUI button" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── AFTER ─────────────────────────────────────────── -->
+  <section id="after">
+    <h2 style="margin-top:14px;">When it's running</h2>
+    <div class="callout warn">
+      <div class="lbl">▸ Don't forget</div>
+      <p><b>Stop the pod when you're done</b> — On-Demand bills per hour while it runs. The GGS volume keeps your files even after the pod is stopped.</p>
+    </div>
+    <div class="callout peri">
+      <div class="lbl">▸ Next step</div>
+      <p>With the pod up and ComfyUI open, finish the one-time setup on the <a href="comfyui.html" style="color:var(--peri)">ComfyUI &amp; API key</a> page — then you're ready to run any <a href="character-multiple-angles-walking.html" style="color:var(--peri)">pipeline</a>.</p>
+    </div>
+  </section>

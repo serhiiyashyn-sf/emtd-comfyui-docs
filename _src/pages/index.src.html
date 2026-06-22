@@ -1,0 +1,70 @@
+  <!-- ── HERO ──────────────────────────────────────────── -->
+  <section id="overview" style="padding-top: 40px;">
+    <h1>World-map animation<br/><span class="b">pipeline docs.</span></h1>
+    <p class="lead">
+      How to take a stylised EMTD character and turn it into <b>game-ready world-map animation</b> — start to finish, for someone who's never touched ComfyUI. Set up the machine once, then follow a pipeline.
+    </p>
+
+    <div class="facts">
+      <div class="fact"><div class="k">▸ Runs on</div><div class="v">ComfyUI on RunPod<small>A cloud GPU, not your laptop</small></div></div>
+      <div class="fact"><div class="k">▸ Set up once</div><div class="v">Pod + API key<small>Reused across every pipeline</small></div></div>
+      <div class="fact"><div class="k">▸ Then run</div><div class="v">A pipeline<small>Load, Generate, collect output</small></div></div>
+      <div class="fact"><div class="k">▸ For</div><div class="v">Non-technical users<small>No ComfyUI experience needed</small></div></div>
+    </div>
+  </section>
+
+  <!-- ── VIDEO OVERVIEW ────────────────────────────────── -->
+  <section id="watch">
+    <h2 style="margin-top:14px;">Watch first</h2>
+    <p style="margin-top:14px;">A short film explaining the <b>whole pipeline</b> in plain language — what a LoRA is, why we draw the angles together, how a still becomes an 8-direction walk. The <i>why</i>; the rest of these docs are the <i>how</i>.</p>
+
+    <div class="video-block">
+      <video controls preload="metadata" poster="assets/_shared/pipeline-overview-poster.jpg">
+        <source src="assets/_shared/pipeline-overview.mp4" type="video/mp4" />
+        Your browser can't play this video.
+      </video>
+      <div class="vmeta">
+        <div class="vt">How We Built an AI Pipeline for World Map Animation<small>The overall concept &amp; logic — not a click-by-click tutorial</small></div>
+        <div class="vrun">▸ ~5 min</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── THE PARTS ─────────────────────────────────────── -->
+  <section id="parts">
+    <h2 style="margin-top:14px;">Start here</h2>
+    <p style="margin-top:14px;">Do the two <b>setup</b> pages once. After that, you only ever open a <b>pipeline</b> page and follow it.</p>
+
+    <div class="hub">
+      <a class="hub-card" href="runpod.html">
+        <div class="ht">1 · RunPod <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;color:var(--ink-soft);text-transform:uppercase;">Setup</span></div>
+        <p class="hd">Spin up the cloud GPU that runs ComfyUI. Deploy the pod once, then just start and stop it. Click-by-click with screenshots.</p>
+        <div class="hl">Set up the machine →</div>
+      </a>
+      <a class="hub-card" href="comfyui.html">
+        <div class="ht">2 · ComfyUI &amp; API key <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;color:var(--ink-soft);text-transform:uppercase;">Setup</span></div>
+        <p class="hd">Open ComfyUI on the pod and add your Comfy API key — the one-time key that powers the cloud AI nodes (Nano Banana, Seedance) in every workflow.</p>
+        <div class="hl">Set up the tools →</div>
+      </a>
+      <a class="hub-card" href="world-map.html">
+        <div class="ht">World Map Animation <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;color:var(--peri);text-transform:uppercase;">Pipelines</span></div>
+        <p class="hd">Turn a stylised hero into a game-ready 8-direction walk for the world map.</p>
+        <div class="hl">Open pipelines →</div>
+      </a>
+      <a class="hub-card" href="character-views.html">
+        <div class="ht">Character Views <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;color:var(--peri);text-transform:uppercase;">Pipelines</span></div>
+        <p class="hd">Reshape one character image: a clean front view or multiple game angles. Cloud-AI tools (Seedream, Nano Banana, GPT-Image).</p>
+        <div class="hl">Open pipelines →</div>
+      </a>
+      <a class="hub-card" href="buildings.html">
+        <div class="ht">Buildings <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;color:var(--peri);text-transform:uppercase;">Pipeline</span></div>
+        <p class="hd">Two workflows — <b>T2I</b> generates a building from a prompt, <b>I2I</b> refines &amp; edits it. Qwen-Image + the ggs-buildings-style LoRA.</p>
+        <div class="hl">Open the pipeline →</div>
+      </a>
+    </div>
+
+    <div class="callout">
+      <div class="lbl">▸ How these docs are organised</div>
+      <p><b>Setup</b> (RunPod, ComfyUI) is shared and done once. Each <b>Pipeline</b> page is a self-contained how-to: what you feed in, the settings that matter, and what comes out. Use the top bar to jump around.</p>
+    </div>
+  </section>
